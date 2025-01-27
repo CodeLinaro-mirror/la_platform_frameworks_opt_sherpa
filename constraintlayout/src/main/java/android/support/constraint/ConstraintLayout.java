@@ -2021,43 +2021,6 @@ public class ConstraintLayout extends ViewGroup {
     @Override
     public void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        if (DEBUG || isInEditMode()) {
-            final int count = getChildCount();
-            float cw = getWidth();
-            float ch = getHeight();
-            float ow = 1080;
-            float oh = 1920;
-            for (int i = 0; i < count; i++) {
-                View child = getChildAt(i);
-                if (child.getVisibility() == GONE) {
-                    continue;
-                }
-                Object tag = child.getTag();
-                if (tag != null && tag instanceof String) {
-                    String coordinates = (String) tag;
-                    String[] split = coordinates.split(",");
-                    if (split.length == 4) {
-                        int x = Integer.parseInt(split[0]);
-                        int y = Integer.parseInt(split[1]);
-                        int w = Integer.parseInt(split[2]);
-                        int h = Integer.parseInt(split[3]);
-                        x = (int) ((x / ow) * cw);
-                        y = (int) ((y / oh) * ch);
-                        w = (int) ((w / ow) * cw);
-                        h = (int) ((h / oh) * ch);
-                        Paint paint = new Paint();
-                        paint.setColor(Color.RED);
-                        canvas.drawLine(x, y, x + w, y, paint);
-                        canvas.drawLine(x + w, y, x + w, y + h, paint);
-                        canvas.drawLine(x + w, y + h, x, y + h, paint);
-                        canvas.drawLine(x, y + h, x, y, paint);
-                        paint.setColor(Color.GREEN);
-                        canvas.drawLine(x, y, x + w, y + h, paint);
-                        canvas.drawLine(x, y + h, x + w, y, paint);
-                    }
-                }
-            }
-        }
     }
 
     /**
